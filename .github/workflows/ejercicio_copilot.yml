@@ -12,3 +12,6 @@ jobs:
               
             - name: Instalar pytest
               run: pip install pytest
+              
+            - name: Hacer las pruebas
+              run: pytest test.py
