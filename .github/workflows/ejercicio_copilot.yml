@@ -39,8 +39,10 @@ jobs:
             - name: Bajar Codigo
               uses: actions/checkout@v7
               
-            - name: Build My_image
+            - name: Use docker
               uses: docker/build-push-action@v7
               with:
                   push: false
                   context: my_image
+            - name: Build image
+              run: docker build -t wallet-app -f my_image/Dockerfile .
