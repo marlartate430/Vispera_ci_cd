@@ -10,5 +10,5 @@ jobs:
             - name: Bajar código
               uses: actions/checkout@v7
               
-            - name: Mostrar mensaje
-            run: echo "Hola mundo"
+            - name: Instalar pytest
+              run: pip install pytest
