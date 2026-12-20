@@ -1,6 +1,9 @@
 name: Primer workflow
 
-on: push
+on:
+    push:
+        branches:
+            - nueva_caracteristica
 
 jobs:
     hola_mundo:
@@ -29,3 +32,15 @@ jobs:
               uses: advanced-security/python-lint-code-scanning-action@v1
               with:
                   linter: pylint
+    docker_stuff:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Bajar Codigo
+              uses: actions/checkout@v7
+              
+            - name: Build My_image
+              uses: docker/build-push-action@v7
+              with:
+                  push: false
+                  context: my_image
