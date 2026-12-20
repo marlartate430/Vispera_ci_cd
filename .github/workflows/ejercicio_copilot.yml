@@ -1,0 +1,14 @@
+name: Primer workflow
+
+on: push
+
+jobs:
+    hola_mundo:
+        runs-on: ubuntu-latest
+        
+        steps:
+            - name: Bajar código
+              uses: actions/checkout@v7
+              
+            - name: Mostrar mensaje
+            run: echo "Hola mundo"
